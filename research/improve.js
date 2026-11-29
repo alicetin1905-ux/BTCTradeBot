@@ -17,6 +17,7 @@
 //   EXTRA=atrpct,volz,dist,rel,peer,dly · YLO/YHI/YMODE=log|win (THR) · L=lambda · PERSETUP=1: see the code
 //   LONGBTC=2013: BTC's learning history from 2013 (Bitstamp, research/bitstamp.js) instead of 2017
 //   SETUPS=...,rsirev,stany: counter-trend setups (src/learner.js), research only
+//   GAPS=1: also print the quiet spells (longest stretch without a new entry)
 // Common: FROM=2021 RISK=0.025 MAXX=2 MAX_OPEN=2
 'use strict';
 const H = require('../src/history'), L = require('../src/learner'), M = require('../src/model'), G = require('../src/gbm');
@@ -52,7 +53,7 @@ const TF = 144e5;
   const RANDOM = num('RANDOM', 0); let seed = RANDOM; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const RECENT = num('RECENT', 0) * 864e5, RBOOST = num('RBOOST', 1);
   // OWNW=w: the setups the bot itself traded count w x in the training (it learns more from its own trades)
-  const OWNW = num('OWNW', 1), taken = new Set();
+  const OWNW = num('OWNW', 1), taken = new Set(), entries = [];
 
   // MODEL=ridge (live) | inter (ridge + every pairwise product of the features) | gbm (boosted trees, src/gbm.js)
   // RETRAIN=days: retrain at most every N days (the live bot retrains every 4H; gbm is slow, so compare at equal N)
@@ -193,6 +194,7 @@ const TF = 144e5;
     let slot = 0; while (busy[cd.coin + '#' + slot]) slot++;
     busy[cd.coin + '#' + slot] = { ...q, pnl: qty * dist * q.R, mult };
     taken.add(key(q));
+    entries.push(cd.t0);
   }
   settle(Infinity);
   const wins = done.filter(x => x.pnl > 0), gw = wins.reduce((s, x) => s + x.pnl, 0), gl = -done.filter(x => x.pnl <= 0).reduce((s, x) => s + x.pnl, 0);
@@ -200,6 +202,9 @@ const TF = 144e5;
   const years = {};
   for (const x of done) { const y = new Date(x.t1).getUTCFullYear(); years[y] = (years[y] || 0) + x.R * (x.mult || 1); }
   const label = process.argv.slice(2).join(' ') || 'MODE=base';
+  // quiet spells: the longest stretch without a new entry, and how many lasted 14+ days
+  const gaps = entries.slice(1).map((t, k) => (t - entries[k]) / 864e5);
+  if (num('GAPS', 0)) console.log(`  longest gap ${Math.max(...gaps).toFixed(0)} days · gaps of 14+ days: ${gaps.filter(g => g >= 14).length} · 21+ days: ${gaps.filter(g => g >= 21).length} · median ${gaps.sort((x, y) => x - y)[gaps.length >> 1].toFixed(1)} days`);
   console.log(`${label.padEnd(44)} ${String(done.length).padStart(3)} trades  ${Math.round(wins.length / done.length * 100)}% won  PF$ ${(gw / gl).toFixed(2)}  PF-R ${(gR / lR).toFixed(2)}  ${sumR.toFixed(0).padStart(4)} R  $2000 → ${String(Math.round(eq)).padStart(6)}  drop ${Math.round(mdd * 100)}%  ret/drop ${(Math.log(eq / 2000) / mdd).toFixed(1)}`
     + `  years ${Object.entries(years).map(([y, r]) => y.slice(2) + ':' + r.toFixed(0)).join(' ')}` + (MODE === 'exit' ? `  trails ${JSON.stringify(trailUse)}` : '') + (MODE === 'guard' ? `  guarded ${guarded}` : ''));
 })().catch(e => { console.error(e); process.exit(1); });
