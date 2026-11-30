@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796054400000,
   "source": "binance",
-  "at": 1796056321262,
+  "at": 1796058121665,
   "wait": "pullback short setup, but the learner expects -0.25 R (needs -0.1) — skipped",
   "strategy": "learning",
   "chart": [
