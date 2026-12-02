@@ -7,7 +7,7 @@
   },
   "startedAt": 1793715002577,
   "fundingError": null,
-  "exchangeEquity": 2180.3870003043376,
+  "exchangeEquity": 2179.3189203043376,
   "settings": {
     "RISK_PCT": 1.5,
     "COIN_RISK_PCT": {},
@@ -87,7 +87,7 @@
     "DOGE",
     "BTC"
   ],
-  "updatedAt": 1796186404860,
+  "updatedAt": 1796186704562,
   "lastRunAt": 1796185932528,
   "instrument": "BTC-USD_UM_XPERP-310328"
 }
