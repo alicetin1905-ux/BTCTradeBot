@@ -77,12 +77,12 @@
       "short": -0.462
     }
   },
-  "minR": -0.1,
+  "minR": -0.4,
   "riskMult": 1,
   "guard": null,
   "closeT": 1796169600000,
   "source": "binance",
-  "at": 1796169732534,
+  "at": 1796171528933,
   "wait": "no setup on the last 4H close",
   "strategy": "learning",
   "chart": [

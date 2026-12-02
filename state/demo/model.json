@@ -1,7 +1,7 @@
 {
  "trainedOn": 12339,
  "at": 1796169600000,
- "minR": -0.1,
+ "minR": -0.4,
  "halfLifeDays": 1460,
  "weights": {
   "ema_stack": 0.1075,
@@ -29,23 +29,23 @@
  "bias": 0.1614,
  "lastYear": {
   "candidates": 1440,
-  "wouldTake": 962,
-  "avgRTaken": 0.43,
-  "avgRSkipped": -0.67
+  "wouldTake": 1314,
+  "avgRTaken": 0.15,
+  "avgRSkipped": -0.76
  },
  "selfCheck": {
   "n": 150,
   "from": 1793174400000,
   "to": 1796126400000,
   "status": "ok",
-  "taken": 82,
-  "takenAvgR": 0.284,
-  "skipped": 68,
-  "skippedAvgR": -0.271,
-  "gap": 0.556,
-  "takenWon": 25
+  "taken": 125,
+  "takenAvgR": 0.138,
+  "skipped": 25,
+  "skippedAvgR": -0.496,
+  "gap": 0.634,
+  "takenWon": 38
  },
- "updatedAt": 1796169732534,
+ "updatedAt": 1796171528933,
  "learnedAt": 1796169732534,
  "newSetups": 0,
  "history": [

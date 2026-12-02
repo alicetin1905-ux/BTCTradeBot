@@ -77,13 +77,13 @@
       "short": -0.6
     }
   },
-  "minR": -0.1,
+  "minR": -0.4,
   "riskMult": 1,
   "guard": null,
   "closeT": 1796169600000,
   "source": "binance",
-  "at": 1796169727535,
-  "wait": "pullback short setup, but the learner expects -0.53 R (needs -0.1) — skipped",
+  "at": 1796171523819,
+  "wait": "pullback short setup, but the learner expects -0.53 R (needs -0.4) — skipped",
   "strategy": "learning",
   "chart": [
     [
