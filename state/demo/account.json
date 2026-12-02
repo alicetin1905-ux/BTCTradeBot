@@ -35,7 +35,7 @@
     "TRAIL_ATR": 5,
     "STOP_ON_REAL_PRICE": true,
     "EMERGENCY_STOP_X": 2,
-    "LEARN_MIN_R": -0.1,
+    "LEARN_MIN_R": -0.4,
     "ENTRY_FRESH_MIN": 45,
     "MARKET_DATA": null,
     "STATUS_EVERY_H": 4
@@ -67,7 +67,7 @@
     "TRAIL_ATR": 5,
     "STOP_ON_REAL_PRICE": true,
     "EMERGENCY_STOP_X": 2,
-    "LEARN_MIN_R": -0.1,
+    "LEARN_MIN_R": -0.4,
     "ENTRY_FRESH_MIN": 45,
     "MARKET_DATA": null,
     "STATUS_EVERY_H": 4
@@ -87,7 +87,7 @@
     "DOGE",
     "BTC"
   ],
-  "updatedAt": 1796169734856,
+  "updatedAt": 1796170201851,
   "lastRunAt": 1796169734856,
   "instrument": "BTC-USD_UM_XPERP-310328"
 }
