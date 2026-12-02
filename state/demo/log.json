@@ -1955,5 +1955,29 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796184131321,
+    "kind": "scan",
+    "candleT": 1796169600000,
+    "close": 59860.18,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.395,
+    "decision": "entered"
+  },
+  {
+    "at": 1796184131321,
+    "kind": "enter",
+    "part": 1,
+    "side": -1,
+    "price": 59808.31329113924,
+    "stop": 61891.2,
+    "qty": 0.0158,
+    "risk": 32.90960999999999,
+    "riskMult": 1,
+    "setup": "pullback",
+    "expR": -0.395
   }
 ]
