@@ -1979,5 +1979,16 @@
     "riskMult": 1,
     "setup": "pullback",
     "expR": -0.395
+  },
+  {
+    "at": 1796198531650,
+    "kind": "scan",
+    "candleT": 1796184000000,
+    "close": 60190,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "no setup on the last 4H close"
   }
 ]
