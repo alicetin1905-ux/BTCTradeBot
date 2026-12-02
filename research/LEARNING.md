@@ -413,6 +413,8 @@ Every extra trade is, on average, worse than the ones the learner picks. Late in
 | + AVAX, DOGE, ETC, BCH (max 8) | 1,680, $1.1 m, 74% | ~326, $2,374, 74% |
 | + FIL too (max 10, 1% risk) | 2,101, $614 k, 76% | (since 2024: $2,787, 76%) |
 
+**Threshold −0.4 since 2026-12-02 (owner's choice: more trades).** With the four coins, since 2021: −0.1 → 1,198 trades, $1.34 m, drop 57%; −0.3 → 1,309, $1.01 m, 65%; −0.4 → 1,338, $1.06 m, 64% (`improve.js PER_COIN=2 MAX_OPEN=6 MINR=...`). Of the 30 setups between 22 November and 2 December 2026, −0.1 took none, −0.4 would have taken 20.
+
 The altcoins made a fortune in 2021 and add mostly losers since 2024 (as in section 5). **Live since 2026-11-27 (owner's choice): BTC, ETH, AVAX, DOGE, at most 6 open** — about 235 trades a year, at a deeper drop (57% vs 27% since 2025) and less profit per trade.
 
 ## Honest limits
