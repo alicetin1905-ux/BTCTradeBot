@@ -392,5 +392,10 @@
     "pnl": -330.1249549999989,
     "price": 0.08108,
     "reason": "OKX safety stop"
+  },
+  {
+    "at": 1796291405828,
+    "kind": "error",
+    "text": "OKX settled the 2026-12-03T09:39 position at -340.62 (fees -0.88, funding 0.00, liquidated): -10.49 booked"
   }
 ]
