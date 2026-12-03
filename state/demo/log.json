@@ -2047,5 +2047,16 @@
     "side": 0,
     "expR": null,
     "decision": "2 BTC positions are open (at most 2)"
+  },
+  {
+    "at": 1796270531727,
+    "kind": "scan",
+    "candleT": 1796256000000,
+    "close": 59379.71,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 BTC positions are open (at most 2)"
   }
 ]

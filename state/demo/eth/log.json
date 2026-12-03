@@ -2035,5 +2035,16 @@
     "riskMult": 1,
     "setup": "pullback",
     "expR": -0.285
+  },
+  {
+    "at": 1796270521904,
+    "kind": "scan",
+    "candleT": 1796256000000,
+    "close": 1663.63,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.275,
+    "decision": "2 ETH positions are open (at most 2)"
   }
 ]
