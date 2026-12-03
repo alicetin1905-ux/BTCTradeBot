@@ -409,5 +409,12 @@
     "riskMult": 1,
     "setup": "breakout",
     "expR": -0.194
+  },
+  {
+    "at": 1796309107064,
+    "kind": "exit",
+    "pnl": -18.499560882352938,
+    "price": 6.257,
+    "reason": "stop 6.266 reached on the real price (high 6.277) (part 2)"
   }
 ]
