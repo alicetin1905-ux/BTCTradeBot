@@ -83,7 +83,7 @@
   "closeT": 1796299200000,
   "source": "binance",
   "at": 1796308325162,
-  "wait": "2 AVAX positions are open (at most 2)",
+  "wait": "already entered on this 4H candle",
   "strategy": "learning",
   "chart": [
     [
