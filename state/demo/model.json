@@ -1,6 +1,6 @@
 {
  "trainedOn": 12342,
- "at": 1796313600000,
+ "at": 1796328000000,
  "minR": -0.4,
  "halfLifeDays": 1460,
  "weights": {
@@ -45,9 +45,9 @@
   "gap": 0.635,
   "takenWon": 38
  },
- "updatedAt": 1796326331306,
- "learnedAt": 1796313732331,
- "newSetups": 3,
+ "updatedAt": 1796328133441,
+ "learnedAt": 1796328133441,
+ "newSetups": 0,
  "history": [
   {
    "at": 1793808000000,
@@ -4473,6 +4473,33 @@
   },
   {
    "at": 1796313600000,
+   "n": 12342,
+   "w": {
+    "ema_stack": 0.1097,
+    "px_vs_ema200": -0.4415,
+    "supertrend": 0.0843,
+    "adx_di": -0.0505,
+    "adx_level": 0.0689,
+    "rsi": 0.2103,
+    "macd_hist": 0.0325,
+    "stoch_rsi": 0.0786,
+    "obv_slope": -0.0038,
+    "bb_pos": 0.0091,
+    "ret_1d": -0.0436,
+    "ret_1w": 0.0919,
+    "wma200_ratio": -0.1602,
+    "cycle_sin": 0.0963,
+    "cycle_cos": 0.4055,
+    "atr_regime": -0.2702,
+    "setup_pullback": 0.0054,
+    "setup_breakout": 0.0595,
+    "setup_emacross": -0.0649,
+    "coin_btc": -0.0439,
+    "side_long": 0.1485
+   }
+  },
+  {
+   "at": 1796328000000,
    "n": 12342,
    "w": {
     "ema_stack": 0.1097,

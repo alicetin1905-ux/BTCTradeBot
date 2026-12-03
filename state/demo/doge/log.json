@@ -419,5 +419,29 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796328129660,
+    "kind": "scan",
+    "candleT": 1796313600000,
+    "close": 0.05463,
+    "trend": -1,
+    "setup": "emacross",
+    "side": -1,
+    "expR": -0.055,
+    "decision": "entered"
+  },
+  {
+    "at": 1796328129660,
+    "kind": "enter",
+    "part": 1,
+    "side": -1,
+    "price": 0.05458,
+    "stop": 0.05797,
+    "qty": 8180,
+    "risk": 27.730200000000032,
+    "riskMult": 1,
+    "setup": "emacross",
+    "expR": -0.055
   }
 ]
