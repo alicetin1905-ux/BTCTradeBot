@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "symbol": "DOGEUSDT",
+    "bias": -1,
+    "entry": 0.0556363833075735,
+    "exit": 0.08108,
+    "qty": 12940,
+    "pnl": -330.1249549999989,
+    "reason": "OKX safety stop",
+    "openedAt": 1796284930024,
+    "closedAt": 1796290771846,
+    "initialStop": 0.05816
+  }
+]

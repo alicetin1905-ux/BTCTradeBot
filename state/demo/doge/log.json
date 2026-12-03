@@ -385,5 +385,12 @@
     "riskMult": 1,
     "setup": "breakout",
     "expR": 0.046
+  },
+  {
+    "at": 1796290805867,
+    "kind": "exit",
+    "pnl": -330.1249549999989,
+    "price": 0.08108,
+    "reason": "OKX safety stop"
   }
 ]
