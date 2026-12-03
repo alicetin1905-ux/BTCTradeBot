@@ -408,5 +408,16 @@
     "side": -1,
     "expR": 0.03,
     "decision": "6 positions already open (ETH, ETH, AVAX, AVAX, BTC, BTC) — at most 6 at a time"
+  },
+  {
+    "at": 1796313729833,
+    "kind": "scan",
+    "candleT": 1796299200000,
+    "close": 0.0567,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "no setup on the last 4H close"
   }
 ]
