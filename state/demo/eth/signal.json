@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796256000000,
   "source": "binance",
-  "at": 1796266921579,
+  "at": 1796268721252,
   "wait": "2 ETH positions are open (at most 2)",
   "strategy": "learning",
   "chart": [
