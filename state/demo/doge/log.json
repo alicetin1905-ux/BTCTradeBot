@@ -397,5 +397,16 @@
     "at": 1796291405828,
     "kind": "error",
     "text": "OKX settled the 2026-12-03T09:39 position at -340.62 (fees -0.88, funding 0.00, liquidated): -10.49 booked"
+  },
+  {
+    "at": 1796299332878,
+    "kind": "scan",
+    "candleT": 1796284800000,
+    "close": 0.05399,
+    "trend": -1,
+    "setup": "breakout",
+    "side": -1,
+    "expR": 0.03,
+    "decision": "6 positions already open (ETH, ETH, AVAX, AVAX, BTC, BTC) — at most 6 at a time"
   }
 ]

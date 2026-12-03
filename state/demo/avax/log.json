@@ -385,5 +385,29 @@
     "riskMult": 1,
     "setup": "breakout",
     "expR": -0.183
+  },
+  {
+    "at": 1796299327424,
+    "kind": "scan",
+    "candleT": 1796284800000,
+    "close": 5.988,
+    "trend": -1,
+    "setup": "breakout",
+    "side": -1,
+    "expR": -0.194,
+    "decision": "entered"
+  },
+  {
+    "at": 1796299327424,
+    "kind": "enter",
+    "part": 2,
+    "side": -1,
+    "price": 5.961999999999999,
+    "stop": 6.266,
+    "qty": 90,
+    "risk": 27.360000000000106,
+    "riskMult": 1,
+    "setup": "breakout",
+    "expR": -0.194
   }
 ]
