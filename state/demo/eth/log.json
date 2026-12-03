@@ -2046,5 +2046,16 @@
     "side": -1,
     "expR": -0.275,
     "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1796284921088,
+    "kind": "scan",
+    "candleT": 1796270400000,
+    "close": 1577.72,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.093,
+    "decision": "2 ETH positions are open (at most 2)"
   }
 ]

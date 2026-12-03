@@ -2058,5 +2058,21 @@
     "side": 0,
     "expR": null,
     "decision": "2 BTC positions are open (at most 2)"
+  },
+  {
+    "at": 1796284933978,
+    "kind": "scan",
+    "candleT": 1796270400000,
+    "close": 56173.55,
+    "trend": -1,
+    "setup": "breakout",
+    "side": -1,
+    "expR": -0.068,
+    "decision": "2 BTC positions are open (at most 2)"
+  },
+  {
+    "at": 1796284933978,
+    "kind": "trail",
+    "text": "stop trailed 62,040.3 → 62,023.3 (part 2)"
   }
 ]
