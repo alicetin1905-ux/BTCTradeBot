@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "emacross",
   "expR": -0.05497500464042919,
-  "markPrice": 0.05579,
-  "unrealisedPnl": -9.897800000000023,
+  "markPrice": 0.05575,
+  "unrealisedPnl": -9.570600000000036,
   "exchangeStop": 0.06136,
-  "lastSoftCheckT": 1796395205884,
+  "lastSoftCheckT": 1796395505454,
   "emergencyGap": 0.003389999999999997,
-  "realPrice": 0.05593
+  "realPrice": 0.0558
 }
