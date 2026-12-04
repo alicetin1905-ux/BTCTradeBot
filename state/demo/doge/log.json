@@ -443,5 +443,16 @@
     "riskMult": 1,
     "setup": "emacross",
     "expR": -0.055
+  },
+  {
+    "at": 1796342531155,
+    "kind": "scan",
+    "candleT": 1796328000000,
+    "close": 0.05643,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.045,
+    "decision": "6 positions already open (ETH, ETH, AVAX, BTC, BTC, DOGE) — at most 6 at a time"
   }
 ]
