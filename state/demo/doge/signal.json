@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796342400000,
   "source": "binance",
-  "at": 1796342531155,
+  "at": 1796344328935,
   "wait": "6 positions already open (ETH, ETH, AVAX, BTC, BTC, DOGE) — at most 6 at a time",
   "strategy": "learning",
   "chart": [
