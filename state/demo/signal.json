@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796414400000,
   "source": "binance",
-  "at": 1796421732337,
+  "at": 1796423532361,
   "wait": "2 BTC positions are open (at most 2)",
   "strategy": "learning",
   "chart": [
