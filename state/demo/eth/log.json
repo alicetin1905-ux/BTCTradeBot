@@ -2149,5 +2149,16 @@
     "side": 0,
     "expR": null,
     "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1796400121833,
+    "kind": "scan",
+    "candleT": 1796385600000,
+    "close": 1557.19,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 ETH positions are open (at most 2)"
   }
 ]
