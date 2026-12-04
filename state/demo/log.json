@@ -2190,5 +2190,16 @@
     "at": 1796373133415,
     "kind": "trail",
     "text": "stop trailed 56,274.9 → 55,543.3 (part 2)"
+  },
+  {
+    "at": 1796385733818,
+    "kind": "scan",
+    "candleT": 1796371200000,
+    "close": 51118.59,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 BTC positions are open (at most 2)"
   }
 ]
