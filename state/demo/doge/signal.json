@@ -83,7 +83,7 @@
   "closeT": 1796486400000,
   "source": "binance",
   "at": 1796499128969,
-  "wait": "signal candle closed 220 min ago — entries only within 45 min of a 4H close",
+  "wait": "signal candle closed 225 min ago — entries only within 45 min of a 4H close",
   "strategy": "learning",
   "chart": [
     [
