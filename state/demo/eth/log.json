@@ -2235,5 +2235,15 @@
     "side": 0,
     "expR": null,
     "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1796473921462,
+    "kind": "trail",
+    "text": "stop trailed 1,547.2 → 1,536.1 (part 1)"
+  },
+  {
+    "at": 1796473921462,
+    "kind": "trail",
+    "text": "stop trailed 1,548.7 → 1,537.6 (part 2)"
   }
 ]
