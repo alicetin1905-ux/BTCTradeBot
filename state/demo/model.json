@@ -1,6 +1,6 @@
 {
  "trainedOn": 12344,
- "at": 1796472000000,
+ "at": 1796486400000,
  "minR": -0.4,
  "halfLifeDays": 1460,
  "weights": {
@@ -45,35 +45,10 @@
   "gap": 0.635,
   "takenWon": 38
  },
- "updatedAt": 1796484732774,
- "learnedAt": 1796472134046,
+ "updatedAt": 1796486533820,
+ "learnedAt": 1796486533820,
  "newSetups": 0,
  "history": [
-  {
-   "at": 1793808000000,
-   "n": 6713,
-   "w": {
-    "ema_stack": 0.0522,
-    "px_vs_ema200": -0.4832,
-    "supertrend": 0.1151,
-    "adx_di": 0.0801,
-    "adx_level": 0.1221,
-    "rsi": 0.1647,
-    "macd_hist": 0.0527,
-    "stoch_rsi": 0.0823,
-    "obv_slope": -0.0172,
-    "bb_pos": -0.0146,
-    "ret_1d": 0.0392,
-    "ret_1w": 0.1003,
-    "wma200_ratio": -0.0336,
-    "cycle_sin": 0.0465,
-    "cycle_cos": 0.4732,
-    "setup_pullback": -0.0059,
-    "setup_breakout": 0.0059,
-    "coin_btc": -0.1498,
-    "side_long": 0.1887
-   }
-  },
   {
    "at": 1793822400000,
    "n": 6713,
@@ -4770,6 +4745,33 @@
   },
   {
    "at": 1796472000000,
+   "n": 12344,
+   "w": {
+    "ema_stack": 0.1095,
+    "px_vs_ema200": -0.4424,
+    "supertrend": 0.084,
+    "adx_di": -0.0499,
+    "adx_level": 0.0685,
+    "rsi": 0.2115,
+    "macd_hist": 0.0326,
+    "stoch_rsi": 0.0788,
+    "obv_slope": -0.0038,
+    "bb_pos": 0.0073,
+    "ret_1d": -0.0441,
+    "ret_1w": 0.092,
+    "wma200_ratio": -0.1599,
+    "cycle_sin": 0.0957,
+    "cycle_cos": 0.4054,
+    "atr_regime": -0.2713,
+    "setup_pullback": 0.0047,
+    "setup_breakout": 0.06,
+    "setup_emacross": -0.0646,
+    "coin_btc": -0.0435,
+    "side_long": 0.1488
+   }
+  },
+  {
+   "at": 1796486400000,
    "n": 12344,
    "w": {
     "ema_stack": 0.1095,

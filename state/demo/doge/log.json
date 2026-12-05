@@ -568,5 +568,16 @@
     "at": 1796473930949,
     "kind": "trail",
     "text": "stop trailed 0.05406 → 0.05340 (OKX safety stop 0.05679)"
+  },
+  {
+    "at": 1796486530110,
+    "kind": "scan",
+    "candleT": 1796472000000,
+    "close": 0.04229,
+    "trend": -1,
+    "setup": "breakout",
+    "side": -1,
+    "expR": -0.281,
+    "decision": "6 positions already open (ETH, ETH, AVAX, BTC, BTC, DOGE) — at most 6 at a time"
   }
 ]

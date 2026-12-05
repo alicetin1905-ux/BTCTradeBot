@@ -2245,5 +2245,16 @@
     "at": 1796473921462,
     "kind": "trail",
     "text": "stop trailed 1,548.7 → 1,537.6 (part 2)"
+  },
+  {
+    "at": 1796486521203,
+    "kind": "scan",
+    "candleT": 1796472000000,
+    "close": 1288.06,
+    "trend": -1,
+    "setup": "breakout",
+    "side": -1,
+    "expR": -0.264,
+    "decision": "2 ETH positions are open (at most 2)"
   }
 ]
