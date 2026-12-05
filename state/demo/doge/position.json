@@ -5,7 +5,7 @@
   "entry": 0.05458,
   "qty": 8180,
   "qtyTotal": 8180,
-  "stop": 0.0534,
+  "stop": 0.051,
   "initialStop": 0.05797,
   "takeProfit": null,
   "fixed": false,
@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "emacross",
   "expR": -0.05497500464042919,
-  "markPrice": 0.04206,
-  "unrealisedPnl": 102.41359999999999,
-  "exchangeStop": 0.05679,
-  "lastSoftCheckT": 1796488206209,
+  "markPrice": 0.0419,
+  "unrealisedPnl": 103.72239999999998,
+  "exchangeStop": 0.05439,
+  "lastSoftCheckT": 1796488331867,
   "emergencyGap": 0.003389999999999997,
-  "realPrice": 0.04208
+  "realPrice": 0.04195
 }
