@@ -520,5 +520,10 @@
     "side": -1,
     "expR": -0.13,
     "decision": "6 positions already open (ETH, ETH, AVAX, BTC, BTC, DOGE) — at most 6 at a time"
+  },
+  {
+    "at": 1796430731846,
+    "kind": "trail",
+    "text": "stop trailed 0.05797 → 0.05575 (OKX safety stop 0.05914)"
   }
 ]

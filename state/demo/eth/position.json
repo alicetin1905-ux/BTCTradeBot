@@ -5,7 +5,7 @@
   "entry": 1666.11,
   "qty": 0.509,
   "qtyTotal": 0.509,
-  "stop": 1679.17,
+  "stop": 1571.74,
   "initialStop": 1730.45,
   "takeProfit": null,
   "fixed": false,
@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "pullback",
   "expR": -0.3730759936067891,
-  "markPrice": 1417.03,
-  "unrealisedPnl": 126.78171999999996,
-  "exchangeStop": 1744.8,
-  "lastSoftCheckT": 1796430601881,
+  "markPrice": 1416.51,
+  "unrealisedPnl": 127.04639999999995,
+  "exchangeStop": 1637.37,
+  "lastSoftCheckT": 1796430722284,
   "emergencyGap": 64.33999999999992,
-  "realPrice": 1417.45
+  "realPrice": 1418.32
 }

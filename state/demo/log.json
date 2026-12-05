@@ -2244,5 +2244,15 @@
     "side": -1,
     "expR": -0.36,
     "decision": "2 BTC positions are open (at most 2)"
+  },
+  {
+    "at": 1796430736337,
+    "kind": "trail",
+    "text": "stop trailed 53,704.8 → 50,418.5 (part 1)"
+  },
+  {
+    "at": 1796430736337,
+    "kind": "trail",
+    "text": "stop trailed 53,704.8 → 50,418.5 (part 2)"
   }
 ]
