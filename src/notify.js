@@ -19,10 +19,9 @@ function messagesFor(events, st) {
   const out = [];
   for (const ev of events) {
     if (ev.type === 'enter') {
-      const second = ev.part === 2 ? ' (2nd position, same side)' : '';
       const dir = ev.bias === 1 ? 'LONG' : 'SHORT';
       out.push({
-        title: `${config.COIN} ${dir} opened @ ${px(ev.entry)}${second}`,
+        title: ev.part === 2 ? `${config.COIN} 2nd ${dir} opened @ ${px(ev.entry)} — now 2 ${config.COIN} ${dir}S open` : `${config.COIN} ${dir} opened @ ${px(ev.entry)}`,
         message: (ev.setup
           ? `${ev.setup === 'pullback' ? `Trend pullback (${ev.bias === 1 ? 'uptrend, back above EMA20' : 'downtrend, back below EMA20'})` : ev.setup === 'emacross' ? `EMA20 crossed ${ev.bias === 1 ? 'above' : 'below'} EMA50 with the trend` : `Breakout of the 20-candle ${ev.bias === 1 ? 'high' : 'low'} with the trend`}; the learner expects ${ev.expR == null ? '?' : (ev.expR >= 0 ? '+' : '') + ev.expR.toFixed(2) + ' R'} (4H close ${px(ev.close)})\n`
           : ev.pullback
@@ -41,8 +40,9 @@ function messagesFor(events, st) {
         tags: [ev.bias === 1 ? 'chart_with_upwards_trend' : 'chart_with_downwards_trend'],
       });
     } else if (ev.type === 'exit' && !/record pending/.test(ev.reason)) {
+      const part = /\(part (\d)\)/.exec(ev.reason);
       out.push({
-        title: `${config.COIN} closed ${money(ev.pnl)}`,
+        title: part ? `${config.COIN} position ${part[1]} closed ${money(ev.pnl)}` : `${config.COIN} closed ${money(ev.pnl)}`,
         message: `${ev.reason}${ev.price ? ' @ ' + px(ev.price) : ''}`,
         tags: [ev.pnl >= 0 ? 'white_check_mark' : 'x'],
       });
@@ -53,7 +53,12 @@ function messagesFor(events, st) {
     }
   }
   if (out.length && st) {
-    const foot = `\nBalance $${st.account.balance.toFixed(2)}`;
+    // How many positions this coin still has, so a second one (or the one left after a close) is never a surprise.
+    const parts = [st.position, st.position2].filter(Boolean);
+    const openLine = 'position' in st
+      ? `\n${parts.length ? `${parts.length} ${config.COIN} position${parts.length > 1 ? 's' : ''} open: ` + parts.map((p, i) => `#${i + 1} ${p.bias === 1 ? 'long' : 'short'} @ ${px(p.entry)}, stop ${px(p.stop)}`).join(' · ') : `No ${config.COIN} position open`}`
+      : '';
+    const foot = `${openLine}\nBalance $${st.account.balance.toFixed(2)}`;
     for (const m of out) m.message += foot;
   }
   return out;

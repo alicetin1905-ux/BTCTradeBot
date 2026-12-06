@@ -1507,3 +1507,16 @@ test('real-price stop: the bot\'s own stop still trails when OKX refuses the saf
     assert.match(events.map(e => e.reason).join('\n'), /OKX safety stop not moved/);
   });
 });
+
+test('ntfy alerts with two positions on a coin: the 2nd entry and a part close say so, and list what is still open', () => {
+  const notify = require('../src/notify');
+  const p1 = { bias: -1, entry: 60000, stop: 58000 }, p2 = { bias: -1, entry: 59000, stop: 58000 };
+  const two = notify.messagesFor([{ type: 'enter', part: 2, bias: -1, entry: 59000, stop: 61000, qty: 0.01, notional: 590, riskAmt: 20, setup: 'pullback', expR: 0.1, close: 59000 }], { account: { balance: 2000 }, position: p1, position2: p2 });
+  assert.equal(two[0].title, 'BTC 2nd SHORT opened @ 59,000.0 — now 2 BTC SHORTS open');
+  assert.match(two[0].message, /2 BTC positions open: #1 short @ 60,000.0, stop 58,000.0 · #2 short @ 59,000.0/);
+  const one = notify.messagesFor([{ type: 'exit', reason: 'trailing stop 58,000.0 reached on the real price (part 2)', pnl: 10, price: 58000 }], { account: { balance: 2010 }, position: p1, position2: null });
+  assert.equal(one[0].title, 'BTC position 2 closed +$10.00');
+  assert.match(one[0].message, /1 BTC position open: #1 short @ 60,000.0/);
+  const none = notify.messagesFor([{ type: 'exit', reason: 'trailing stop', pnl: 5, price: 58000 }], { account: { balance: 2015 }, position: null, position2: null });
+  assert.match(none[0].message, /No BTC position open/);
+});

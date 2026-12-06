@@ -78,6 +78,11 @@ dl.kv dd{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-n
 .lt-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--faint)}
 .lt-big{font-family:var(--mono);font-size:18px;font-weight:700}
 .lt-status{font-size:12px;line-height:1.5;margin:6px 0 2px}
+.parts{display:grid;gap:6px;margin:8px 0}
+.part{display:grid;grid-template-columns:1fr auto;column-gap:10px;border:1px solid var(--line, rgba(127,127,127,.25));border-left:3px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.45}
+.part>span{grid-column:1;opacity:.8}
+.part>b:last-child{grid-column:2;grid-row:1/span 3;align-self:center;font-size:15px}
+.part i{font-style:normal}
 .lt-ind{display:grid;grid-template-columns:1fr auto 16px;gap:3px 8px;font-size:12px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .lt-ind span{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt-ind b{font-family:var(--mono);font-weight:500;text-align:right;white-space:nowrap}
@@ -392,6 +397,18 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
     o.unrealisedPnl = (p1.unrealisedPnl || 0) + (p2.unrealisedPnl || 0);
     return o;
   }
+  // One row per position on the coin: its own entry, stop, P&L now and at its stop (live price when known).
+  function partsHtml(p, price) {
+    if (!p || !p.parts) return '';
+    return '<div class="parts">' + p.parts.map(function (x, i) {
+      var now = price ? (price - x.entry) * x.bias * x.qty : (x.unrealisedPnl || 0), at = (x.stop - x.entry) * x.bias * x.qty;
+      return '<div class="part"><b>Position ' + (i + 1) + ' of ' + p.parts.length + '</b>' +
+        '<span>' + esc(x.qty) + ' @ ' + esc(px(x.entry)) + (x.setup ? ' · ' + esc(x.setup) : '') + ' · opened ' + esc(ago(x.openedAt)) + '</span>' +
+        '<span>stop ' + esc(px(x.stop)) + (x.trailed ? ' (trailed)' : '') + ' · at the stop <i class="' + cls(at) + '">' + esc(signed(at)) + '</i></span>' +
+        '<b class="' + cls(now) + '">' + esc(signed(now)) + '</b></div>';
+    }).join('') + '</div>';
+  }
+  function sideWord(p) { return p.parts ? p.parts.length + (p.bias === 1 ? ' LONGS' : ' SHORTS') : (p.bias === 1 ? 'LONG' : 'SHORT'); }
   function partsText(p) {
     if (!p || !p.parts) return '';
     return p.parts.map(function (x, i) { return '#' + (i + 1) + ' ' + x.qty + ' @ ' + px(x.entry) + ' stop ' + px(x.stop) + (x.trailed ? ' (trailed)' : '') + (x.setup ? ' · ' + x.setup : ''); }).join('  ·  ');
@@ -415,11 +432,11 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
       $('tEqS').textContent = 'no data yet — appears after the first run';
       return;
     }
-    var u = openPnl(), n = Object.keys(S.byCoin).filter(function (c) { return S.byCoin[c].position; }).length;
+    var u = openPnl(), n = Object.keys(S.byCoin).reduce(function (k, c) { var p = S.byCoin[c].position; return k + (p ? (p.parts ? p.parts.length : 1) : 0); }, 0);
     var eq = a.balance + u;
     $('tEq').textContent = usd(eq);
     $('tEq').className = 'v';
-    $('tEqS').textContent = pct((eq / a.startingBalance - 1) * 100) + ' vs ' + usd(a.startingBalance) + (n ? ' · open ' + signed(u) : '');
+    $('tEqS').textContent = pct((eq / a.startingBalance - 1) * 100) + ' vs ' + usd(a.startingBalance) + (n ? ' · ' + n + (n === 1 ? ' position' : ' positions') + ' open ' + signed(u) : '');
     var real = a.balance - a.startingBalance;
     $('tPnl').innerHTML = '<span class="' + cls(real) + '">' + esc(signed(real)) + '</span>';
     var f = a.funding && a.funding.total ? ' · funding ' + signed(a.funding.total) : '';
@@ -450,19 +467,20 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
     var locked = (p.stop - p.entry) * p.bias * p.qty;
     $('posTag').textContent = 'opened ' + ago(p.openedAt);
     el.innerHTML =
-      '<div class="state"><span class="pill ' + (p.bias === 1 ? 'long' : 'short') + '">' + (p.bias === 1 ? 'LONG' : 'SHORT') + '</span>' +
+      '<div class="state"><span class="pill ' + (p.bias === 1 ? 'long' : 'short') + '">' + sideWord(p) + '</span>' +
+      (p.parts ? '<span class="dim" style="font-size:12px">together</span>' : '') +
       '<b class="' + cls(u) + '" style="font-size:20px">' + esc(signed(u)) + '</b><span class="dim num" style="font-size:12px">' + esc(pct(u / p.notional * 100 * 1)) + ' of position</span></div>' +
       '<dl class="kv">' +
       '<dt>Size</dt><dd>' + esc(p.qty) + ' ' + esc(coin) + ' · ' + esc(usd(p.qty * p.entry)) + '</dd>' +
       '<dt>Entry</dt><dd>' + esc(px(p.entry)) + '</dd>' +
       '<dt>Price now</dt><dd>' + esc(px(mark)) + '</dd>' +
-      (p.parts ? '<dt>Positions</dt><dd>' + esc(partsText(p)) + '</dd>' : '<dt>Stop ' + (p.trailed ? '(trailed)' : '(initial)') + '</dt><dd class="' + (locked >= 0 ? 'up' : 'dn') + '">' + esc(px(p.stop)) + '</dd>') +
+      (p.parts ? '' : '<dt>Stop ' + (p.trailed ? '(trailed)' : '(initial)') + '</dt><dd class="' + (locked >= 0 ? 'up' : 'dn') + '">' + esc(px(p.stop)) + '</dd>') +
       (p.takeProfit ? '<dt>Take profit</dt><dd class="up">' + esc(px(p.takeProfit)) + '</dd><dt>Gain at the target</dt><dd class="up">' + esc(signed((p.takeProfit - p.entry) * p.bias * p.qty)) + '</dd>' : '') +
       (p.parts ? '' : '<dt>Distance to stop</dt><dd>' + (toStop == null ? '—' : esc(toStop.toFixed(2)) + '%') + '</dd>') +
       '<dt>At the stop</dt><dd class="' + cls(locked) + '">' + esc(signed(locked)) + (locked >= 0 ? ' locked in' : '') + '</dd>' +
       '<dt>Risk when opened</dt><dd>' + esc(usd(p.riskAmt)) + '</dd>' +
       (p.funding ? '<dt>Funding so far</dt><dd class="' + cls(p.funding) + '">' + esc(signed(p.funding)) + '</dd>' : '') +
-      '</dl>' +
+      '</dl>' + partsHtml(p, mark) +
       '<div class="note">The stop sits on ' + esc(EXCHANGE_NAME[S.account.exchange] || 'the exchange') + (p.fixed ? ': a fixed stop-loss and take-profit, no trailing; whichever is hit first closes the trade' : ' and trails after every 4H close') +
       (p.fixed ? '.' : S.signal && (S.signal.pullback || S.signal.learning) ? '; no take-profit — the trailing stop closes the trade.' : S.signal && S.signal.upper == null && S.signal.score != null ? '; an opposite ATLAS swing closes the position (and reverses it).' : '; the bot also exits on a 4H close below the ' + esc(S.account.settings ? S.account.settings.EXIT_N : 20) + '-candle low.') + '</div>';
   }
@@ -642,14 +660,14 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
       var R = risk ? pnl / risk : 0, stopR = risk ? (p.stop - p.entry) * p.bias * p.qty / risk : -1;
       var lo = Math.min(-1, stopR, R), hi = Math.max(3, R + 0.5), X = function (v) { return (v - lo) / (hi - lo) * 100; };
       var a = X(Math.min(0, R)), b = X(Math.max(0, R));
-      body = '<div class="lt-head" style="margin-bottom:0"><span class="pill ' + (p.bias === 1 ? 'long' : 'short') + '">' + (p.bias === 1 ? 'LONG' : 'SHORT') + '</span>' +
+      body = '<div class="lt-head" style="margin-bottom:0"><span class="pill ' + (p.bias === 1 ? 'long' : 'short') + '">' + sideWord(p) + '</span>' +
         '<span class="lt-big ' + cls(pnl) + '">' + esc(signed(pnl)) + '</span><span class="lt-chg ' + cls(pnl) + '">' + esc(pc((price / p.entry - 1) * p.bias)) + ' · ' + esc(rr(R)) + '</span></div>' +
         '<div class="lt-bar"><i style="left:' + a + '%;width:' + Math.max(0.5, b - a) + '%;background:' + (R >= 0 ? 'var(--up)' : 'var(--dn)') + '"></i>' +
         '<b style="left:' + X(0) + '%"></b><b style="left:' + X(stopR) + '%;background:var(--dn)"></b></div>' +
         '<div class="lt-scale"><span>' + (p.parts ? 'at the stops' : 'stop ' + esc(px(p.stop))) + ' (' + esc(rr(stopR)) + ')</span><span>' + (p.parts ? 'avg entry ' : 'entry ') + esc(px(p.entry)) + '</span><span>' + esc(rr(hi)) + '</span></div>' +
         '<div class="lt-status dim">' + esc(p.qty) + ' ' + esc(coin) + ' · $' + Math.round(p.notional || p.qty * p.entry).toLocaleString('en-US') + ' · margin $' + Math.round(p.margin || 0) +
         ' · risk $' + Math.round(risk) + (p.parts ? '' : (p.trailed ? ' · stop trailed' : '') + (p.setup ? ' · ' + esc(p.setup) + ' setup' : '')) + '</div>' +
-        (p.parts ? '<div class="lt-status dim">2 positions: ' + esc(partsText(p)) + '</div>' : '');
+        partsHtml(p, price);
     } else {
       var r = readiness(s, price);
       if (r && r.best) {
@@ -718,7 +736,7 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
         return '<div class="livepnl"><span class="live-tag"><i></i>LIVE</span><b class="' + cls(u) + '">' + esc(signed(u)) + '</b>' +
           '<span class="' + cls(u) + '">' + (pc >= 0 ? '+' : '−') + Math.abs(pc).toFixed(2) + '% · ' + (R >= 0 ? '+' : '−') + Math.abs(R).toFixed(2) + ' R</span></div>' +
           (p.parts
-            ? '<div class="lt-status dim" style="margin:0">' + esc(partsText(p)) + ' · now ' + esc(px(price || p.markPrice)) + (p.exchangeStop ? ' · OKX safety ' + esc(px(p.exchangeStop)) : '') + '</div>'
+            ? partsHtml(p, price) + '<div class="lt-status dim" style="margin:0">together above · now ' + esc(px(price || p.markPrice)) + (p.exchangeStop ? ' · OKX safety ' + esc(px(p.exchangeStop)) : '') + '</div>'
             : '<div class="lt-status dim" style="margin:0">entry ' + esc(px(p.entry)) + ' · now ' + esc(px(price || p.markPrice)) + ' · stop ' + esc(px(p.stop)) + (p.trailed ? ' (trailed)' : '') + (p.emergencyGap > 0 && p.exchangeStop ? ' · OKX safety ' + esc(px(p.exchangeStop)) : '') + '</div>');
       })() : '<div class="lt-status dim" style="margin:0">realized · ' + (trades.length ? trades.length + ' trades, ' + w + ' won' : 'no trades yet') + '</div>') +
       learnLineHtml() +
@@ -749,16 +767,16 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
     var price = S.liveBy[c] && S.liveBy[c].px, u = p ? (price ? (price - p.entry) * p.bias * p.qty : livePnl(p, c)) : 0;
     var scans = (d.log || []).filter(function (e) { return e.kind === 'scan'; }), setups = scans.filter(function (e) { return e.setup; });
     var rows = [
-      ['Status', p ? (p.bias === 1 ? 'long' : 'short') + (p.openedAt ? ' since ' + when(p.openedAt) : '') : 'flat — watching every 4H close'],
-      p ? (p.parts ? ['Positions (2, same side)', partsText(p)] : ['Position', p.qty + ' ' + c + ' at ' + px(p.entry) + ' · stop ' + px(p.stop) + (p.trailed ? ' (trailed)' : '')]) : null,
-      p ? ['Open P&L', signed(u)] : null,
+      ['Status', p ? (p.parts ? p.parts.length + ' ' + (p.bias === 1 ? 'longs' : 'shorts') + ' open (same side, one net position on OKX)' : (p.bias === 1 ? 'long' : 'short') + (p.openedAt ? ' since ' + when(p.openedAt) : '')) : 'flat — watching every 4H close'],
+      p ? (p.parts ? null : ['Position', p.qty + ' ' + c + ' at ' + px(p.entry) + ' · stop ' + px(p.stop) + (p.trailed ? ' (trailed)' : '')]) : null,
+      p ? [p.parts ? 'Open P&L (together)' : 'Open P&L', signed(u)] : null,
       ['Realized by this bot', signed(real) + ' · ' + trades.length + ' trades, ' + w + ' won'],
       ['4H closes judged', scans.length + ' · ' + setups.length + ' with a setup · ' + scans.filter(function (e) { return e.decision === 'entered'; }).length + ' entered'],
       ['Contract', (a && a.instruments && a.instruments[c]) || '—'],
       ['Shared with the other bot', 'the balance (' + (a ? usd(a.balance) : '—') + '), the learner and the rules below'],
     ].filter(Boolean);
     $('botDetail').innerHTML = '<h2>' + esc(c) + ' BOT <span class="tag">' + (a && a.lastRunAt ? 'last run ' + esc(ago(a.lastRunAt)) : '') + '</span></h2><dl class="kv">' +
-      rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>';
+      rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' + (p && p.parts ? partsHtml(p, price) : '');
     $('botLogTag').textContent = (d.log || []).length ? 'newest first · ' + d.log.length + ' lines' : '';
     $('botLog').innerHTML = logListHtml(d.log, c, 400).replace('class="loglist"', 'class="loglist" style="border-top:0;margin-top:0;padding-top:0"');
     $('botTradesH').textContent = c + ' closed trades';
