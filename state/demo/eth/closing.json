@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "symbol": "ETHUSDT",
+    "exchange": "okx:ETH-USD_UM_XPERP-310328",
+    "bias": -1,
+    "entry": 1666.11,
+    "qty": 0.509,
+    "qtyTotal": 0.509,
+    "stop": 1445.37,
+    "initialStop": 1730.45,
+    "takeProfit": null,
+    "fixed": false,
+    "ext": 1288.06,
+    "trailed": true,
+    "entryCandleT": 1796212800000,
+    "lastExitCheckT": 1796544000000,
+    "openedAt": 1796227322074,
+    "orders": {
+      "entry": "4151519646531055617",
+      "close": "4162693201083887617"
+    },
+    "tickSize": 0.01,
+    "notional": 848.04999,
+    "margin": 169.609998,
+    "riskAmt": 32.74906000000007,
+    "atrAtEntry": 32.178704518972175,
+    "breakout": null,
+    "score": null,
+    "flipFrom": null,
+    "jump": false,
+    "pullback": false,
+    "trend": -1,
+    "setup": "pullback",
+    "expR": -0.3730759936067891,
+    "markPrice": 1434.76,
+    "unrealisedPnl": 117.75714999999995,
+    "exchangeStop": 1511,
+    "lastSoftCheckT": 1796560321099,
+    "emergencyGap": 64.33999999999992,
+    "realPrice": 1440.72,
+    "closeReason": "trailing stop 1,445.4 reached on the real price (high 1,446.2) (part 1)",
+    "closedDetectedAt": 1796560321099
+  }
+]
