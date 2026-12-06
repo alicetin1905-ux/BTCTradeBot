@@ -644,5 +644,12 @@
     "at": 1796567529381,
     "kind": "trail",
     "text": "stop trailed 0.05100 → 0.04926 (OKX safety stop 0.05265)"
+  },
+  {
+    "at": 1796571004790,
+    "kind": "exit",
+    "pnl": 43.665780700000006,
+    "price": 0.04919,
+    "reason": "trailing stop 0.04926 reached on the real price (high 0.04957)"
   }
 ]
