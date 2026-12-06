@@ -60,5 +60,17 @@
     "openedAt": 1794326522251,
     "closedAt": 1795404304136,
     "initialStop": 2109.15
+  },
+  {
+    "symbol": "ETHUSDT",
+    "bias": -1,
+    "entry": 1666.11,
+    "exit": 1441.38,
+    "qty": 0.509,
+    "pnl": 109.05436330836946,
+    "reason": "trailing stop 1,445.4 reached on the real price (high 1,446.2) (part 1)",
+    "openedAt": 1796227322074,
+    "closedAt": 1796560324780,
+    "initialStop": 1730.45
   }
 ]

@@ -2321,5 +2321,12 @@
     "side": 0,
     "expR": null,
     "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1796560504115,
+    "kind": "exit",
+    "pnl": 109.05436330836946,
+    "price": 1441.38,
+    "reason": "trailing stop 1,445.4 reached on the real price (high 1,446.2) (part 1)"
   }
 ]
