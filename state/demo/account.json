@@ -7,7 +7,7 @@
   },
   "startedAt": 1793715002577,
   "fundingError": null,
-  "exchangeEquity": 2764.2836873551537,
+  "exchangeEquity": 2762.9130873551535,
   "settings": {
     "RISK_PCT": 1.5,
     "COIN_RISK_PCT": {},
@@ -32,7 +32,7 @@
     "EXIT_N": 15,
     "MAX_OPEN_POSITIONS": 6,
     "STOP_ATR": 2,
-    "TRAIL_ATR": 5,
+    "TRAIL_ATR": 4,
     "STOP_ON_REAL_PRICE": true,
     "EMERGENCY_STOP_X": 2,
     "LEARN_MIN_R": -0.4,
@@ -64,7 +64,7 @@
     "EXIT_N": 15,
     "MAX_OPEN_POSITIONS": 6,
     "STOP_ATR": 2,
-    "TRAIL_ATR": 5,
+    "TRAIL_ATR": 4,
     "STOP_ON_REAL_PRICE": true,
     "EMERGENCY_STOP_X": 2,
     "LEARN_MIN_R": -0.4,
@@ -87,7 +87,7 @@
     "DOGE",
     "BTC"
   ],
-  "updatedAt": 1796566805898,
+  "updatedAt": 1796567106338,
   "lastRunAt": 1796565734836,
   "instrument": "BTC-USD_UM_XPERP-310328"
 }
