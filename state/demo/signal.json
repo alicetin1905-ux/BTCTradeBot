@@ -83,7 +83,7 @@
   "closeT": 1796558400000,
   "source": "binance",
   "at": 1796560332928,
-  "wait": "2 BTC positions are open (at most 2)",
+  "wait": "no setup on the last 4H close",
   "strategy": "learning",
   "chart": [
     [

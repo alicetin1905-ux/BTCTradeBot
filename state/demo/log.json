@@ -2383,5 +2383,12 @@
     "side": 0,
     "expR": null,
     "decision": "2 BTC positions are open (at most 2)"
+  },
+  {
+    "at": 1796561108445,
+    "kind": "exit",
+    "pnl": 200.6995590761006,
+    "price": 47142.1,
+    "reason": "OKX safety stop"
   }
 ]

@@ -48,5 +48,17 @@
     "openedAt": 1794182525503,
     "closedAt": 1795269730921,
     "initialStop": 76173.4
+  },
+  {
+    "symbol": "BTCUSDT",
+    "bias": -1,
+    "entry": 59986.9,
+    "exit": 47142.1,
+    "qty": 0.0158,
+    "pnl": 200.6995590761006,
+    "reason": "OKX safety stop",
+    "openedAt": 1796212931431,
+    "closedAt": 1796561107567,
+    "initialStop": 62040.3
   }
 ]
