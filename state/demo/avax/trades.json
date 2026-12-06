@@ -22,5 +22,18 @@
     "openedAt": 1796284926015,
     "closedAt": 1796574304002,
     "initialStop": 6.42
+  },
+  {
+    "symbol": "AVAXUSDT",
+    "bias": -1,
+    "entry": 6.133,
+    "exit": 5.745000000000001,
+    "qty": 0,
+    "pnl": 1.324525,
+    "settlement": true,
+    "reason": "trailing stop 5.764 reached on the real price (high 5.771)",
+    "openedAt": 1796284926015,
+    "closedAt": 1796574304002,
+    "initialStop": 6.42
   }
 ]
