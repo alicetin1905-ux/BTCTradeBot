@@ -417,6 +417,24 @@ Every extra trade is, on average, worse than the ones the learner picks. Late in
 
 The altcoins made a fortune in 2021 and add mostly losers since 2024 (as in section 5). **Live since 2026-11-27 (owner's choice): BTC, ETH, AVAX, DOGE, at most 6 open** — about 235 trades a year, at a deeper drop (57% vs 27% since 2025) and less profit per trade.
 
+## 18. A closer trailing stop (2026-12-06)
+
+The BTC shorts of 2–6 December showed +$500 open at their best and closed at +$404 at the 5 ATR trail. Walk-forward with the
+live settings (4 coins, 2 per coin, 6 open, 1.5% risk, MIN_R −0.4; `improve.js MODE=exit TRAILS=<n> PER_COIN=2 MAX_OPEN=6 RISK=0.015`,
+one trail for all, the learner retrained on the outcomes with that trail):
+
+| Trail | Trades | Won | PF-R | R | $2,000 → | Worst drop |
+|---|---|---|---|---|---|---|
+| 2 ATR | 3,185 | 37% | 1.34 | 461 | $104 k | 67% |
+| 3 ATR | 2,091 | 35% | 1.62 | 649 | $793 k | 60% |
+| **4 ATR** | 1,597 | 33% | 1.84 | 776 | **$1.99 m** | 68% |
+| 5 ATR | 1,339 | 33% | 1.87 | 723 | $1.44 m | 64% |
+| 6 ATR | 1,160 | 31% | 2.06 | 797 | $1.40 m | 66% |
+
+4 and 5 are close (and the years differ: 4 wins 2021 and 2024, 5 wins 2022 and 2026), 2 is clearly worse.
+**Live since 2026-12-06 (owner's choice): trail 4 ATR** — about 20% more trades, less given back per trend. The learner's
+targets (R per setup) are recomputed with the 4 ATR trail on its next training.
+
 ## Honest limits
 
 - **Winners and losers:** about 70% of trades lose, and the winners pay for them. Runs of 8-10 losses happen.

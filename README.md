@@ -31,7 +31,7 @@ bot took it or not. Older results count half after 4 years. The bot only trades 
 **Money rules:**
 - 1.5% of the balance at risk per position (since 2026-11-14; 2.5% before, 1% until 2026-11-13). A risk guard that halves it
   while the learner's self-check says 'watch' or 'alert' exists (`LEARN.GUARD_MULT` 0.5) but is off (1) by the owner's choice.
-- Initial stop 2×ATR, trailed 5×ATR behind the best close; no take-profit.
+- Initial stop 2×ATR, trailed 4×ATR behind the best close (since 2026-12-06; 5×ATR before); no take-profit.
 - **Up to 2 positions per coin**, 4 in all, each at most 2× the balance (since 2026-11-14; one per coin before). A second
   setup on a coin that already has a position is taken too, on the same side only: OKX nets them into one position.
   The bot keeps each part's own entry, size and stop (each watched on the real price, closed on its own), and OKX holds

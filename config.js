@@ -145,8 +145,11 @@ const config = module.exports = {
   // Stops ('atr' mode), in ATRs of the 4H candles. Both live on the exchange as the position's
   // stop-loss, so they work while the machine running the bot is off.
   STOP_ATR: 2,         // initial stop: entry -/+ 2 x ATR
-  TRAIL_ATR: 5,        // after each 4H close: best close since entry -/+ 5 x ATR (never loosens). Learning bot, 1% risk, 2021-26 (stop 2):
-                       // trail 4 -> PF 1.58, 4.5 -> 1.68, 5 -> 1.73, 5.5 -> 1.57, 6 -> 1.54 (research/LEARNING.md, 2026-11-03)
+  TRAIL_ATR: 4,        // after each 4H close: best close since entry -/+ 4 x ATR (never loosens). 4 since 2026-12-06 (5 before), the
+                       // owner's choice after a BTC short gave back +$500 open to +$200 at the stop. Walk-forward 2021-26 with the live
+                       // settings (4 coins, 2 per coin, 6 open, 1.5%, MIN_R -0.4): trail 2 -> $2,000 -> $0.10M, 3 -> $0.79M, 4 -> $1.99M
+                       // (1,597 trades), 5 -> $1.44M (1,339), 6 -> $1.40M; worst drop 60-68% for all (research/LEARNING.md section 18).
+                       // Older (BTC+ETH, 1 per coin, 1%, 2026-11-03): trail 4 -> PF 1.58, 5 -> 1.73.
   // Since 2026-11-09 the stop is judged on the REAL market price (Binance spot, the learner's own data): the OKX demo
   // contracts sometimes print prices the market never saw (ETH 2026-11-09: stopped at 2,220 while the real high was
   // 2,158). The bot checks the highest / lowest real price since the last check on every run and 5-minute sync and

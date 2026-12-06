@@ -299,7 +299,7 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
   The learning bot (BTC, ETH, AVAX and DOGE, up to 2 positions per coin on the same side, each with its own stop, sharing one balance, at most 6 open at once): on every 4H close it looks for a
   trend pullback (with the EMA50/EMA200 trend, a dip to EMA20 that closes back), a 20-candle breakout or an EMA20/EMA50 cross with the trend. A model trained on every earlier
   setup and how it ended — features from the ATLAS indicators and the BTC-Halving 200-week average and cycle — estimates the expected result, and the bot
-  only trades setups it expects to win. It retrains on every new finished setup. 1.5% risk per position, initial stop 2×ATR, trailed 5×ATR behind the best close, no take-profit.
+  only trades setups it expects to win. It retrains on every new finished setup. 1.5% risk per position, initial stop 2×ATR, trailed 4×ATR behind the best close, no take-profit.
   Walk-forward test: <a href="https://github.com/alicetin1905-ux/BTCTradeBot/blob/main/research/LEARNING.md" target="_blank" rel="noopener">research/LEARNING.md</a>.
   State refreshes every minute from the repo; the live price every 10 s.
 </footer>
@@ -774,7 +774,7 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
       ['Equity (balance + open P&L)', usd(eq)], ['Balance', usd(a.balance)], ['Started with', usd(a.startingBalance) + (a.startedAt ? ' · ' + when(a.startedAt) : '')],
       ['OKX account equity', a.exchangeEquity != null ? usd(a.exchangeEquity) : '—'], ['Funding booked', a.funding && a.funding.total ? signed(a.funding.total) : '$0.00'],
       ['Coins', coinList().join(' + ') + (a.instruments ? ' · ' + Object.values(a.instruments).join(', ') : '')],
-      ['Risk per trade', (set.RISK_PCT || '?') + '% of the balance at the initial stop' + (S.signal && S.signal.riskMult < 1 ? ' · now ' + (+(set.RISK_PCT * S.signal.riskMult).toFixed(2)) + '% (learner check: ' + esc(S.signal.guard) + ')' : '')], ['Stops', (set.STOP_ATR || 2) + '×ATR, trailing ' + (set.TRAIL_ATR || 5) + '×ATR on OKX (index price)'],
+      ['Risk per trade', (set.RISK_PCT || '?') + '% of the balance at the initial stop' + (S.signal && S.signal.riskMult < 1 ? ' · now ' + (+(set.RISK_PCT * S.signal.riskMult).toFixed(2)) + '% (learner check: ' + esc(S.signal.guard) + ')' : '')], ['Stops', (set.STOP_ATR || 2) + '×ATR, trailing ' + (set.TRAIL_ATR || 4) + '×ATR on OKX (index price)'],
       ['Leverage', (set.LEVERAGE || 10) + '× isolated'], ['Last full run', a.lastRunAt ? when(a.lastRunAt) + ' (' + ago(a.lastRunAt) + ')' : '—'], ['Last update', a.updatedAt ? ago(a.updatedAt) : '—'],
     ];
     return '<h2>Bot <span class="tag">' + esc(EXCHANGE_NAME[a.exchange] || '') + ' demo</span></h2><dl class="kv">' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
