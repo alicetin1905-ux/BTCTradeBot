@@ -657,5 +657,16 @@
     "pnl": 34.95896002941177,
     "price": 5.745000000000001,
     "reason": "trailing stop 5.764 reached on the real price (high 5.771)"
+  },
+  {
+    "at": 1796587328230,
+    "kind": "scan",
+    "candleT": 1796572800000,
+    "close": 5.702,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.48,
+    "decision": "pullback short setup, but the learner expects -0.48 R (needs -0.4) — skipped"
   }
 ]
