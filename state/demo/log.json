@@ -2390,5 +2390,12 @@
     "pnl": 200.6995590761006,
     "price": 47142.1,
     "reason": "OKX safety stop"
+  },
+  {
+    "at": 1796561405816,
+    "kind": "exit",
+    "pnl": 203.71395633389938,
+    "price": 47142.1,
+    "reason": "trailing stop 47,184.5 reached on the real price (high 47,314.3) (part 2)"
   }
 ]

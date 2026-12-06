@@ -60,5 +60,17 @@
     "openedAt": 1796212931431,
     "closedAt": 1796561107567,
     "initialStop": 62040.3
+  },
+  {
+    "symbol": "BTCUSDT",
+    "bias": -1,
+    "entry": 59986.9,
+    "exit": 47142.1,
+    "qty": 0.016,
+    "pnl": 203.71395633389938,
+    "reason": "trailing stop 47,184.5 reached on the real price (high 47,314.3) (part 2)",
+    "openedAt": 1796212931431,
+    "closedAt": 1796561108253,
+    "initialStop": 62040.3
   }
 ]
