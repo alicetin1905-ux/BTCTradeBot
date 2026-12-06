@@ -639,5 +639,16 @@
     "at": 1796567524763,
     "kind": "trail",
     "text": "stop trailed 5.918 → 5.764 (OKX safety stop 6.051)"
+  },
+  {
+    "at": 1796572925736,
+    "kind": "scan",
+    "candleT": 1796558400000,
+    "close": 5.71,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "no setup on the last 4H close"
   }
 ]

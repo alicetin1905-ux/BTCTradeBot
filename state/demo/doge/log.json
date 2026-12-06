@@ -651,5 +651,29 @@
     "pnl": 43.665780700000006,
     "price": 0.04919,
     "reason": "trailing stop 0.04926 reached on the real price (high 0.04957)"
+  },
+  {
+    "at": 1796572929429,
+    "kind": "scan",
+    "candleT": 1796558400000,
+    "close": 0.04908,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.386,
+    "decision": "entered"
+  },
+  {
+    "at": 1796572929429,
+    "kind": "enter",
+    "part": 1,
+    "side": -1,
+    "price": 0.0489831520395551,
+    "stop": 0.05362,
+    "qty": 8090,
+    "risk": 37.51209999999927,
+    "riskMult": 1,
+    "setup": "pullback",
+    "expR": -0.386
   }
 ]
