@@ -639,5 +639,10 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796567529381,
+    "kind": "trail",
+    "text": "stop trailed 0.05100 → 0.04926 (OKX safety stop 0.05265)"
   }
 ]

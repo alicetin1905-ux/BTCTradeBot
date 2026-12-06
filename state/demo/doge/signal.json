@@ -65,16 +65,16 @@
   },
   "hypo": {
     "pullback": {
-      "long": 0.248,
-      "short": -0.404
+      "long": 0.239,
+      "short": -0.406
     },
     "breakout": {
-      "long": 0.303,
-      "short": -0.348
+      "long": 0.314,
+      "short": -0.331
     },
     "emacross": {
-      "long": 0.179,
-      "short": -0.473
+      "long": 0.174,
+      "short": -0.471
     }
   },
   "minR": -0.4,
@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796558400000,
   "source": "binance",
-  "at": 1796565728761,
+  "at": 1796567529381,
   "wait": "no setup on the last 4H close",
   "strategy": "learning",
   "chart": [
