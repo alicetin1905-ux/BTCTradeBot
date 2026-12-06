@@ -650,5 +650,12 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796574602557,
+    "kind": "exit",
+    "pnl": 34.95896002941177,
+    "price": 5.745000000000001,
+    "reason": "trailing stop 5.764 reached on the real price (high 5.771)"
   }
 ]
