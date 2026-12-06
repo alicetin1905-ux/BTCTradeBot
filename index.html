@@ -1056,8 +1056,9 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
   /* ---------------- 30m charts with the bot's trades ---------------- */
   var K30 = {};
   async function feed30m() {
-    for (var ci = 0; ci < COINS2.length; ci++) {
-      var c = COINS2[ci];
+    var list = coinList();
+    for (var ci = 0; ci < list.length; ci++) {
+      var c = list[ci];
       try {
         var d = await okx('market/candles?instId=' + c + '-USDT-SWAP&bar=30m&limit=300');
         K30[c] = d.slice().reverse().map(function (r) { return { t: +r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4] }; });
@@ -1084,13 +1085,14 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
       if (t.openedAt >= t0 && t.openedAt <= t1) marks.push({ t: t.openedAt, px: t.entry, kind: 'in', side: t.bias });
       if (t.closedAt >= t0 && t.closedAt <= t1 && t.exit) marks.push({ t: t.closedAt, px: t.exit, kind: 'out', win: t.pnl >= 0 });
     });
-    if (p && p.openedAt >= t0) marks.push({ t: p.openedAt, px: p.entry, kind: 'in', side: p.bias });
+    var parts = p ? (p.parts || [p]) : [];
+    parts.forEach(function (q) { if (q.openedAt >= t0) marks.push({ t: q.openedAt, px: q.entry, kind: 'in', side: q.bias }); });
     var lo = Infinity, hi = -Infinity;
     k.forEach(function (x) { lo = Math.min(lo, x.c); hi = Math.max(hi, x.c); });
     marks.forEach(function (m) { lo = Math.min(lo, m.px); hi = Math.max(hi, m.px); });
-    if (p) { lo = Math.min(lo, p.entry, p.stop); hi = Math.max(hi, p.entry, p.stop); }
+    parts.forEach(function (q) { lo = Math.min(lo, q.entry, q.stop); hi = Math.max(hi, q.entry, q.stop); });
     var pad = (hi - lo) * 0.1 || hi * 0.001; lo -= pad; hi += pad;
-    var W = el.clientWidth || 200, H = el.clientHeight || 64, big = H > 120, R = big ? 96 : 0;
+    var W = el.clientWidth || 200, H = el.clientHeight || 64, big = H > 120, R = big ? 112 : 0;
     var X = function (t) { return (t - t0) / (t1 - t0) * (W - R); }, Y = function (v) { return 3 + (hi - v) / (hi - lo) * (H - 6); };
     var line = k.map(function (x, i) { return (i ? 'L' : 'M') + X(x.t + 9e5).toFixed(1) + ' ' + Y(x.c).toFixed(1); }).join('');
     var last = k[k.length - 1], up = last.c >= k[0].c, col = up ? 'var(--up)' : 'var(--dn)';
@@ -1099,13 +1101,15 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
       '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aaca4" stop-opacity=".16"/><stop offset="1" stop-color="#9aaca4" stop-opacity="0"/></linearGradient></defs>' +
       '<path d="' + line + 'L' + X(last.t + 9e5).toFixed(1) + ' ' + H + 'L' + X(k[0].t + 9e5).toFixed(1) + ' ' + H + 'Z" fill="url(#' + gid + ')"/>' +
       '<path d="' + line + '" fill="none" stroke="#9aaca4" stroke-opacity=".75" stroke-width="' + (big ? 1.4 : 1.1) + '"/>';
-    if (p) {
-      var x0 = p.openedAt >= t0 ? X(p.openedAt) : 0;
-      h += '<line x1="' + x0 + '" x2="' + (W - R) + '" y1="' + Y(p.entry) + '" y2="' + Y(p.entry) + '" stroke="var(--blue)" stroke-opacity=".8" stroke-dasharray="3 3"/>' +
-        '<line x1="' + x0 + '" x2="' + (W - R) + '" y1="' + Y(p.stop) + '" y2="' + Y(p.stop) + '" stroke="var(--dn)" stroke-opacity=".8" stroke-dasharray="3 3"/>';
-      if (big) h += '<text x="' + (W - R + 4) + '" y="' + (Y(p.entry) + 3) + '" fill="var(--blue)" font-size="10" font-family="monospace">entry ' + esc(px(p.entry)) + '</text>' +
-        '<text x="' + (W - R + 4) + '" y="' + (Y(p.stop) + 3) + '" fill="var(--dn)" font-size="10" font-family="monospace">stop ' + esc(px(p.stop)) + '</text>';
-    }
+    parts.forEach(function (q, i) {
+      var x0 = q.openedAt >= t0 ? X(q.openedAt) : 0, tag = parts.length > 1 ? ' #' + (i + 1) : '';
+      // the second part's labels sit a little lower when the levels are close
+      var dy = i && parts.length > 1 && Math.abs(Y(q.stop) - Y(parts[0].stop)) < 11 ? 11 : 0, de = i && parts.length > 1 && Math.abs(Y(q.entry) - Y(parts[0].entry)) < 11 ? 11 : 0;
+      h += '<line x1="' + x0 + '" x2="' + (W - R) + '" y1="' + Y(q.entry) + '" y2="' + Y(q.entry) + '" stroke="var(--blue)" stroke-opacity=".8" stroke-dasharray="3 3"/>' +
+        '<line x1="' + x0 + '" x2="' + (W - R) + '" y1="' + Y(q.stop) + '" y2="' + Y(q.stop) + '" stroke="var(--dn)" stroke-opacity=".8" stroke-dasharray="3 3"/>';
+      if (big) h += '<text x="' + (W - R + 4) + '" y="' + (Y(q.entry) + 3 + de) + '" fill="var(--blue)" font-size="10" font-family="monospace">entry' + tag + ' ' + esc(px(q.entry)) + '</text>' +
+        '<text x="' + (W - R + 4) + '" y="' + (Y(q.stop) + 3 + dy) + '" fill="var(--dn)" font-size="10" font-family="monospace">stop' + tag + ' ' + esc(px(q.stop)) + '</text>';
+    });
     var s = big ? 7 : 5;
     marks.forEach(function (m) {
       var x = X(m.t), y = Y(m.px);
