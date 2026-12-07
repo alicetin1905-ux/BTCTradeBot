@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "pullback",
   "expR": -0.3862978904544005,
-  "markPrice": 0.05035,
-  "unrealisedPnl": -11.057799999999254,
+  "markPrice": 0.05042,
+  "unrealisedPnl": -11.62409999999926,
   "exchangeStop": 0.05587,
-  "lastSoftCheckT": 1796637004451,
+  "lastSoftCheckT": 1796637304053,
   "emergencyGap": 0.002250000000000002,
-  "realPrice": 0.05041
+  "realPrice": 0.05048
 }
