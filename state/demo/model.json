@@ -1,6 +1,6 @@
 {
  "trainedOn": 12351,
- "at": 1796644800000,
+ "at": 1796659200000,
  "minR": -0.4,
  "halfLifeDays": 1460,
  "weights": {
@@ -28,8 +28,8 @@
  },
  "bias": 0.1597,
  "lastYear": {
-  "candidates": 1434,
-  "wouldTake": 1362,
+  "candidates": 1433,
+  "wouldTake": 1361,
   "avgRTaken": 0.07,
   "avgRSkipped": -0.59
  },
@@ -45,35 +45,10 @@
   "gap": 0.455,
   "takenWon": 46
  },
- "updatedAt": 1796657532142,
- "learnedAt": 1796644932195,
- "newSetups": 5,
+ "updatedAt": 1796659332780,
+ "learnedAt": 1796659332780,
+ "newSetups": 0,
  "history": [
-  {
-   "at": 1793980800000,
-   "n": 6713,
-   "w": {
-    "ema_stack": 0.0522,
-    "px_vs_ema200": -0.4832,
-    "supertrend": 0.1151,
-    "adx_di": 0.0801,
-    "adx_level": 0.1221,
-    "rsi": 0.1647,
-    "macd_hist": 0.0527,
-    "stoch_rsi": 0.0823,
-    "obv_slope": -0.0172,
-    "bb_pos": -0.0146,
-    "ret_1d": 0.0392,
-    "ret_1w": 0.1003,
-    "wma200_ratio": -0.0336,
-    "cycle_sin": 0.0465,
-    "cycle_cos": 0.4732,
-    "setup_pullback": -0.0059,
-    "setup_breakout": 0.0059,
-    "coin_btc": -0.1498,
-    "side_long": 0.1887
-   }
-  },
   {
    "at": 1793995200000,
    "n": 6713,
@@ -4794,6 +4769,33 @@
   },
   {
    "at": 1796644800000,
+   "n": 12351,
+   "w": {
+    "ema_stack": 0.0896,
+    "px_vs_ema200": -0.3394,
+    "supertrend": 0.0869,
+    "adx_di": -0.0629,
+    "adx_level": 0.0946,
+    "rsi": 0.117,
+    "macd_hist": 0.0626,
+    "stoch_rsi": 0.0379,
+    "obv_slope": -0.0067,
+    "bb_pos": 0.0408,
+    "ret_1d": -0.0323,
+    "ret_1w": 0.0725,
+    "wma200_ratio": -0.1528,
+    "cycle_sin": 0.1093,
+    "cycle_cos": 0.3617,
+    "atr_regime": -0.2609,
+    "setup_pullback": -0.0034,
+    "setup_breakout": 0.0698,
+    "setup_emacross": -0.0664,
+    "coin_btc": -0.0209,
+    "side_long": 0.15
+   }
+  },
+  {
+   "at": 1796659200000,
    "n": 12351,
    "w": {
     "ema_stack": 0.0896,
