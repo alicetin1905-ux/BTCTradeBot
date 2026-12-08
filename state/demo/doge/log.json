@@ -820,5 +820,16 @@
     "riskMult": 1,
     "setup": "pullback",
     "expR": -0.391
+  },
+  {
+    "at": 1796760128777,
+    "kind": "scan",
+    "candleT": 1796745600000,
+    "close": 0.049,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.364,
+    "decision": "2 DOGE positions are open (at most 2)"
   }
 ]
