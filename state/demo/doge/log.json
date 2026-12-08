@@ -796,5 +796,29 @@
     "side": -1,
     "expR": -0.404,
     "decision": "pullback short setup, but the learner expects -0.40 R (needs -0.4) — skipped"
+  },
+  {
+    "at": 1796745729640,
+    "kind": "scan",
+    "candleT": 1796731200000,
+    "close": 0.04801,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.391,
+    "decision": "entered"
+  },
+  {
+    "at": 1796745729640,
+    "kind": "enter",
+    "part": 2,
+    "side": -1,
+    "price": 0.047910000000000126,
+    "stop": 0.05108,
+    "qty": 12030,
+    "risk": 38.13509999999849,
+    "riskMult": 1,
+    "setup": "pullback",
+    "expR": -0.391
   }
 ]
