@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "symbol": "DOGEUSDT",
+    "exchange": "okx:DOGE-USD_UM_XPERP-310516",
+    "bias": -1,
+    "entry": 0.047910000000000126,
+    "qty": 12030,
+    "qtyTotal": 12030,
+    "stop": 0.05108,
+    "initialStop": 0.05108,
+    "takeProfit": null,
+    "fixed": false,
+    "ext": 0.04801,
+    "trailed": false,
+    "entryCandleT": 1796731200000,
+    "lastExitCheckT": 1796803200000,
+    "openedAt": 1796745729640,
+    "orders": {
+      "entry": "4168914490807152641",
+      "close": "4171692756202811393"
+    },
+    "tickSize": 0.00001,
+    "notional": 576.3573000000015,
+    "margin": 115.2714600000003,
+    "riskAmt": 38.13509999999849,
+    "atrAtEntry": 0.0015860061248583774,
+    "breakout": null,
+    "score": null,
+    "flipFrom": null,
+    "jump": false,
+    "pullback": false,
+    "trend": -1,
+    "setup": "pullback",
+    "expR": -0.3909188617525615,
+    "markPrice": 0.05067,
+    "unrealisedPnl": -33.20279999999848,
+    "exchangeStop": 0.05515,
+    "lastSoftCheckT": 1796828528761,
+    "emergencyGap": 0.003169999999999999,
+    "realPrice": 0.05069,
+    "closeReason": "stop 0.05108 reached on the real price (high 0.05108) (part 2)",
+    "closedDetectedAt": 1796828528761
+  }
+]
