@@ -2551,5 +2551,16 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796774534875,
+    "kind": "scan",
+    "candleT": 1796760000000,
+    "close": 47328.08,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.552,
+    "decision": "pullback short setup, but the learner expects -0.55 R (needs -0.4) — skipped"
   }
 ]
