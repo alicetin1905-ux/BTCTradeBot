@@ -1,5 +1,5 @@
 {
-  "balance": 2538.86117579043,
+  "balance": 2510.376734198682,
   "startingBalance": 2000,
   "fundingSince": 1793715002577,
   "funding": {
@@ -7,7 +7,7 @@
   },
   "startedAt": 1793715002577,
   "fundingError": null,
-  "exchangeEquity": 2578.748796981182,
+  "exchangeEquity": 2578.498136981182,
   "settings": {
     "RISK_PCT": 1.5,
     "COIN_RISK_PCT": {},
@@ -87,7 +87,7 @@
     "DOGE",
     "BTC"
   ],
-  "updatedAt": 1796828535220,
+  "updatedAt": 1796828707159,
   "lastRunAt": 1796828535220,
   "instrument": "BTC-USD_UM_XPERP-310328"
 }

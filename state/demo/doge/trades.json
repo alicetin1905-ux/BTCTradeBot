@@ -48,5 +48,17 @@
     "openedAt": 1796328129660,
     "closedAt": 1796570707294,
     "initialStop": 0.05797
+  },
+  {
+    "symbol": "DOGEUSDT",
+    "bias": -1,
+    "entry": 0.047910000000000126,
+    "exit": 0.05066,
+    "qty": 12030,
+    "pnl": -28.48444159174812,
+    "reason": "stop 0.05108 reached on the real price (high 0.05108) (part 2)",
+    "openedAt": 1796745729640,
+    "closedAt": 1796828532422,
+    "initialStop": 0.05108
   }
 ]

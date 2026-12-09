@@ -875,5 +875,12 @@
     "side": -1,
     "expR": -0.283,
     "decision": "2 DOGE positions are open (at most 2)"
+  },
+  {
+    "at": 1796828707158,
+    "kind": "exit",
+    "pnl": -28.48444159174812,
+    "price": 0.05066,
+    "reason": "stop 0.05108 reached on the real price (high 0.05108) (part 2)"
   }
 ]
