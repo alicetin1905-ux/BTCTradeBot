@@ -882,5 +882,16 @@
     "pnl": -28.48444159174812,
     "price": 0.05066,
     "reason": "stop 0.05108 reached on the real price (high 0.05108) (part 2)"
+  },
+  {
+    "at": 1796832130646,
+    "kind": "scan",
+    "candleT": 1796817600000,
+    "close": 0.05028,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "no setup on the last 4H close"
   }
 ]

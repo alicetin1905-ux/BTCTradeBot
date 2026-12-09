@@ -2595,5 +2595,16 @@
     "side": 0,
     "expR": null,
     "decision": "no setup on the last 4H close"
+  },
+  {
+    "at": 1796832134510,
+    "kind": "scan",
+    "candleT": 1796817600000,
+    "close": 50577.87,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "no setup on the last 4H close"
   }
 ]
