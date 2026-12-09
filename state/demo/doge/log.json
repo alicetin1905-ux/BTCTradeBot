@@ -853,5 +853,16 @@
     "side": 0,
     "expR": null,
     "decision": "2 DOGE positions are open (at most 2)"
+  },
+  {
+    "at": 1796803330302,
+    "kind": "scan",
+    "candleT": 1796788800000,
+    "close": 0.04871,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.304,
+    "decision": "2 DOGE positions are open (at most 2)"
   }
 ]
