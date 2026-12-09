@@ -824,5 +824,29 @@
     "riskMult": 1,
     "setup": "pullback",
     "expR": -0.373
+  },
+  {
+    "at": 1796788926190,
+    "kind": "scan",
+    "candleT": 1796774400000,
+    "close": 5.637,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.362,
+    "decision": "entered"
+  },
+  {
+    "at": 1796788926190,
+    "kind": "enter",
+    "part": 2,
+    "side": -1,
+    "price": 5.623103448275861,
+    "stop": 5.95,
+    "qty": 116,
+    "risk": 37.920000000000115,
+    "riskMult": 1,
+    "setup": "pullback",
+    "expR": -0.362
   }
 ]

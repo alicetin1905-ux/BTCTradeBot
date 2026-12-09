@@ -2562,5 +2562,16 @@
     "side": -1,
     "expR": -0.552,
     "decision": "pullback short setup, but the learner expects -0.55 R (needs -0.4) — skipped"
+  },
+  {
+    "at": 1796788934862,
+    "kind": "scan",
+    "candleT": 1796774400000,
+    "close": 47441.34,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.549,
+    "decision": "pullback short setup, but the learner expects -0.55 R (needs -0.4) — skipped"
   }
 ]
