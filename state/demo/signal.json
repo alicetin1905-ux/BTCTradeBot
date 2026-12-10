@@ -82,8 +82,8 @@
   "guard": null,
   "closeT": 1796904000000,
   "source": "binance",
-  "at": 1796905933268,
-  "wait": "6 positions already open (ETH, ETH, AVAX, AVAX, DOGE, DOGE) — at most 6 at a time",
+  "at": 1796907732455,
+  "wait": "signal candle closed 62 min ago — entries only within 45 min of a 4H close",
   "strategy": "learning",
   "chart": [
     [
