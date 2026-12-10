@@ -961,5 +961,21 @@
     "side": -1,
     "expR": -0.172,
     "decision": "2 DOGE positions are open (at most 2)"
+  },
+  {
+    "at": 1796920328777,
+    "kind": "scan",
+    "candleT": 1796904000000,
+    "close": 0.04761,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.142,
+    "decision": "2 DOGE positions are open (at most 2)"
+  },
+  {
+    "at": 1796920328777,
+    "kind": "trail",
+    "text": "stop trailed 0.05362 → 0.05345 (part 1)"
   }
 ]

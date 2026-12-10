@@ -936,5 +936,16 @@
     "side": -1,
     "expR": -0.109,
     "decision": "2 AVAX positions are open (at most 2)"
+  },
+  {
+    "at": 1796920325119,
+    "kind": "scan",
+    "candleT": 1796904000000,
+    "close": 5.63,
+    "trend": -1,
+    "setup": "pullback",
+    "side": -1,
+    "expR": -0.074,
+    "decision": "2 AVAX positions are open (at most 2)"
   }
 ]
