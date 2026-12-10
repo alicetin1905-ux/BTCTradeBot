@@ -667,7 +667,7 @@ footer{max-width:1080px;margin:0 auto;padding:4px 16px;font-size:12px;color:var(
         '<div class="lt-scale"><span>' + (p.parts ? 'at the stops' : 'stop ' + esc(px(p.stop))) + ' (' + esc(rr(stopR)) + ')</span><span>' + (p.parts ? 'avg entry ' : 'entry ') + esc(px(p.entry)) + '</span><span>' + esc(rr(hi)) + '</span></div>' +
         '<div class="lt-status dim">' + esc(p.qty) + ' ' + esc(coin) + ' · $' + Math.round(p.notional || p.qty * p.entry).toLocaleString('en-US') + ' · margin $' + Math.round(p.margin || 0) +
         ' · risk $' + Math.round(risk) + (p.parts ? '' : (p.trailed ? ' · stop trailed' : '') + (p.setup ? ' · ' + esc(p.setup) + ' setup' : '')) + '</div>' +
-        partsHtml(p, price);
+        (p.parts ? '<div class="lt-status dim">' + p.parts.map(function (x, i) { var v = price ? (price - x.entry) * x.bias * x.qty : (x.unrealisedPnl || 0); return '#' + (i + 1) + ' <span class="' + cls(v) + '">' + esc(signed(v)) + '</span>'; }).join(' · ') + ' · details on the ' + esc(coin) + ' bot below</div>' : '');
     } else {
       var r = readiness(s, price);
       if (r && r.best) {
