@@ -914,5 +914,16 @@
     "side": 0,
     "expR": null,
     "decision": "2 AVAX positions are open (at most 2)"
+  },
+  {
+    "at": 1796889725959,
+    "kind": "scan",
+    "candleT": 1796875200000,
+    "close": 5.772,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 AVAX positions are open (at most 2)"
   }
 ]
