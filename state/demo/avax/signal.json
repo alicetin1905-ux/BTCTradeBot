@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796889600000,
   "source": "binance",
-  "at": 1796898725815,
+  "at": 1796900525401,
   "wait": "2 AVAX positions are open (at most 2)",
   "strategy": "learning",
   "chart": [
