@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1796990400000,
   "source": "binance",
-  "at": 1796992332737,
+  "at": 1796994132697,
   "wait": "no setup on the last 4H close",
   "strategy": "learning",
   "chart": [
