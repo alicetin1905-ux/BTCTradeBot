@@ -12,7 +12,7 @@
   "ext": 1411.89,
   "trailed": false,
   "entryCandleT": 1796673600000,
-  "lastExitCheckT": 1796947200000,
+  "lastExitCheckT": 1796961600000,
   "openedAt": 1796688121609,
   "orders": {
     "entry": "4166981557217259521"
@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "pullback",
   "expR": -0.39332634335747607,
-  "markPrice": 1432.73,
-  "unrealisedPnl": 3.5910400000001084,
+  "markPrice": 1433.43,
+  "unrealisedPnl": 3.337640000000092,
   "exchangeStop": 1601.24,
-  "lastSoftCheckT": 1796976001900,
+  "lastSoftCheckT": 1796976121319,
   "emergencyGap": 51.430000000000064,
-  "realPrice": 1433.89
+  "realPrice": 1434.79
 }
