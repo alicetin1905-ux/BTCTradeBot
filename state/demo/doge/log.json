@@ -1115,5 +1115,26 @@
     "at": 1797033732844,
     "kind": "trail",
     "text": "stop trailed 0.05180 → 0.05174 (part 2)"
+  },
+  {
+    "at": 1797048130880,
+    "kind": "scan",
+    "candleT": 1797033600000,
+    "close": 0.04775,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 DOGE positions are open (at most 2)"
+  },
+  {
+    "at": 1797048130880,
+    "kind": "trail",
+    "text": "stop trailed 0.05174 → 0.05153 (part 1)"
+  },
+  {
+    "at": 1797048130880,
+    "kind": "trail",
+    "text": "stop trailed 0.05174 → 0.05153 (part 2)"
   }
 ]
