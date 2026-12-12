@@ -82,7 +82,7 @@
   "guard": null,
   "closeT": 1797091200000,
   "source": "binance",
-  "at": 1797096729838,
+  "at": 1797098529004,
   "wait": "2 DOGE positions are open (at most 2)",
   "strategy": "learning",
   "chart": [
