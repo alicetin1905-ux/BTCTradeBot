@@ -83,7 +83,7 @@
   "closeT": 1797048000000,
   "source": "binance",
   "at": 1797049925665,
-  "wait": "2 AVAX positions are open (at most 2)",
+  "wait": "no setup on the last 4H close",
   "strategy": "learning",
   "chart": [
     [

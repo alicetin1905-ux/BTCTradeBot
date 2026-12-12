@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "symbol": "AVAXUSDT",
+    "exchange": "okx:AVAX-USD_UM_XPERP-310801",
+    "bias": -1,
+    "entry": 5.623103448275861,
+    "qty": 116,
+    "qtyTotal": 116,
+    "stop": 5.95,
+    "initialStop": 5.95,
+    "takeProfit": null,
+    "fixed": false,
+    "ext": 5.547,
+    "trailed": false,
+    "entryCandleT": 1796774400000,
+    "lastExitCheckT": 1797033600000,
+    "openedAt": 1796788926190,
+    "orders": {
+      "entry": "4170363917077966849",
+      "close": "4179157695817445377"
+    },
+    "tickSize": 0.001,
+    "notional": 652.2799999999999,
+    "margin": 130.45599999999996,
+    "riskAmt": 37.920000000000115,
+    "atrAtEntry": 0.16389175111400472,
+    "breakout": null,
+    "score": null,
+    "flipFrom": null,
+    "jump": false,
+    "pullback": false,
+    "trend": -1,
+    "setup": "pullback",
+    "expR": -0.3621022423756906,
+    "markPrice": 5.939,
+    "unrealisedPnl": -36.6440000000001,
+    "exchangeStop": 6.351,
+    "lastSoftCheckT": 1797051003307,
+    "emergencyGap": 0.32699999999999996,
+    "realPrice": 5.95,
+    "closeReason": "stop 5.950 reached on the real price (high 5.953) (part 2)",
+    "closedDetectedAt": 1797051003307
+  }
+]
