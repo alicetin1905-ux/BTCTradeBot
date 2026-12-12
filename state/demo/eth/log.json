@@ -2706,5 +2706,21 @@
     "side": 0,
     "expR": null,
     "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1797033721970,
+    "kind": "scan",
+    "candleT": 1797019200000,
+    "close": 1449.66,
+    "trend": -1,
+    "setup": null,
+    "side": 0,
+    "expR": null,
+    "decision": "2 ETH positions are open (at most 2)"
+  },
+  {
+    "at": 1797033721970,
+    "kind": "trail",
+    "text": "stop trailed 1,570.2 → 1,564.5 (part 1)"
   }
 ]

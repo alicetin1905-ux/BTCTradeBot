@@ -5,14 +5,14 @@
   "entry": 0.0489831520395551,
   "qty": 8090,
   "qtyTotal": 8090,
-  "stop": 0.05195,
+  "stop": 0.05174,
   "initialStop": 0.05362,
   "takeProfit": null,
   "fixed": false,
   "ext": 0.04673,
   "trailed": true,
   "entryCandleT": 1796558400000,
-  "lastExitCheckT": 1797004800000,
+  "lastExitCheckT": 1797019200000,
   "openedAt": 1796572929429,
   "orders": {
     "entry": "4163116233954816001"
@@ -30,10 +30,10 @@
   "trend": -1,
   "setup": "pullback",
   "expR": -0.3862978904544005,
-  "markPrice": 0.04724,
-  "unrealisedPnl": 14.10210000000076,
-  "exchangeStop": 0.05494,
-  "lastSoftCheckT": 1797033608491,
+  "markPrice": 0.04727,
+  "unrealisedPnl": 13.859400000000742,
+  "exchangeStop": 0.05488,
+  "lastSoftCheckT": 1797033732844,
   "emergencyGap": 0.002250000000000002,
-  "realPrice": 0.04731
+  "realPrice": 0.04734
 }
