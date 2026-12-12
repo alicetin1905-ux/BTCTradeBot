@@ -1046,5 +1046,12 @@
     "side": 0,
     "expR": null,
     "decision": "2 AVAX positions are open (at most 2)"
+  },
+  {
+    "at": 1797051305297,
+    "kind": "exit",
+    "pnl": -35.142313804347815,
+    "price": 5.947974137931036,
+    "reason": "stop 5.950 reached on the real price (high 5.953) (part 2)"
   }
 ]
